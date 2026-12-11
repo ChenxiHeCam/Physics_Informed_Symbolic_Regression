@@ -1,0 +1,359 @@
+{
+  "corrected_benchmark_candidates": [
+    {
+      "method": "PISR",
+      "law_id": "boltzmann_entropy_formula",
+      "seed": "23",
+      "formula": "1.0*k_B*log(W)",
+      "r2": "1.0",
+      "review": "A",
+      "numeric": "True",
+      "structure": "True",
+      "both": "True"
+    },
+    {
+      "method": "PSE",
+      "law_id": "boltzmann_entropy_formula",
+      "seed": "11",
+      "formula": "log(5.0*W) - 1.61",
+      "r2": "0.9999996252598063",
+      "review": "A",
+      "numeric": "True",
+      "structure": "True",
+      "both": "True"
+    },
+    {
+      "method": "PSE",
+      "law_id": "boltzmann_entropy_formula",
+      "seed": "37",
+      "formula": "4.78644300000000",
+      "r2": "-0.00023365841341616012",
+      "review": "none",
+      "numeric": "False",
+      "structure": "False",
+      "both": "False"
+    },
+    {
+      "method": "PySR",
+      "law_id": "DIFF-001",
+      "seed": "23",
+      "formula": "0.934075823978642*D_0*atan(atan(T/Q_d))**2.3245273",
+      "r2": "0.9992106715943903",
+      "review": "none",
+      "numeric": "True",
+      "structure": "False",
+      "both": "False"
+    }
+  ],
+  "approximation_examples": [
+    {
+      "review": {
+        "method": "PhyE2E",
+        "law_id": "OPT-003",
+        "seed": 23,
+        "window": "300_seconds",
+        "original_skeleton": "wrong",
+        "pair_id": "352786705db04752e725afecc7eaabbdf205db68706cf3274ad4f938ea78bc2e",
+        "approximation_status": "derivable_applicable",
+        "applicable_subdomain": "Every split has t=|r|<0.594 and n>0. Both logarithms are odd, so it suffices to bound them at t\u22650. Sine Taylor bounds give t+t\u00b3/3\u2212t\u2075/10\u2264u(t)\u2264t+t\u00b3/3<0.665. On this interval the positive tangent series gives 0\u2264tan(u)\u2212u\u2212u\u00b3/3\u22640.2u\u2075. Substitution bounds the candidate log remainder after cubic order between \u22120.1t\u2075 and 0.75t\u2075. The reference remainder lies between 0 and 2t\u2075/[5(1\u2212t\u00b2)]\u22640.62t\u2075. Thus |log(h/g)|\u22640.75t\u2075, at most 4.7% of the leading response 2t for t>0. The observed signs and ranges permit the stated Fresnel amplitude convention for a positive real index relative to the incident medium. Normal incidence and the lossless, nonmagnetic interface assumptions are unmeasured.",
+        "approximation_reason": "The candidate reproduces both the linear and cubic responses of the logarithmic refractive index to signed reflection amplitude. The first discrepancy occurs at fifth order and has a controlled remainder across the observations.",
+        "derivation": "The reference gives g=(1+r)/(1-r), so log(g)=2 atanh(r)=2r+2r\u00b3/3+2r\u2075/5+O(r\u2077). For the candidate index h, the tangent argument is u=2r\u2212sin(sin r)=r+r\u00b3/3\u2212r\u2075/10+O(r\u2077). Substituting into log(h)=r+tan(u) gives 2r+2r\u00b3/3+11r\u2075/30+O(r\u2077). Hence h/g=1\u2212r\u2075/30+O(r\u2077).",
+        "expansion_parameter": "The dimensionless signed amplitude r tends to zero, the index-matched limit n \u2192 1. After solving for n, r is the sole independent variable.",
+        "review_status": "two_agree"
+      },
+      "input": {
+        "pair_id": "352786705db04752e725afecc7eaabbdf205db68706cf3274ad4f938ea78bc2e",
+        "law_id": "OPT-003",
+        "target": "n",
+        "reference": "r - (n - 1)/(n + 1)",
+        "reference_kind": "reference equation or zero residual unless displayed with explicit equals sign",
+        "prediction": "n - exp(r + tan(2*r - sin(sin(r))))",
+        "prediction_kind": "zero residual",
+        "domain": {
+          "variables": [
+            "r",
+            "n"
+          ],
+          "actual_observations": {
+            "fit": {
+              "n": 128,
+              "bounds": {
+                "r": [
+                  -0.5936150399240313,
+                  0.49385989230117483
+                ],
+                "n": [
+                  0.2550082359258742,
+                  2.9514750354265242
+                ]
+              },
+              "sample_vectors": [
+                [
+                  -0.4101962549084927,
+                  0.41824231417334146
+                ],
+                [
+                  0.3707708096595981,
+                  2.178492083175663
+                ],
+                [
+                  0.3040714649838084,
+                  1.8738583049385489
+                ],
+                [
+                  0.1864125664954246,
+                  1.4582483917983875
+                ],
+                [
+                  0.3013175549337073,
+                  1.8625307736338435
+                ]
+              ]
+            },
+            "rank": {
+              "n": 32,
+              "bounds": {
+                "r": [
+                  -0.47489937579984726,
+                  0.4938978944727969
+                ],
+                "n": [
+                  0.35602471111996187,
+                  2.9517717436022397
+                ]
+              },
+              "sample_vectors": [
+                [
+                  0.39044758407007485,
+                  2.281096010338711
+                ],
+                [
+                  -0.24220674211306184,
+                  0.6100379527790118
+                ],
+                [
+                  -0.3419424686077708,
+                  0.49037685801459596
+                ],
+                [
+                  0.11599440548227076,
+                  1.2624291208146747
+                ],
+                [
+                  0.4938978944727969,
+                  2.9517717436022397
+                ]
+              ]
+            },
+            "evaluation": {
+              "n": 160,
+              "bounds": {
+                "r": [
+                  -0.5934330201287636,
+                  0.49307137544666535
+                ],
+                "n": [
+                  0.25515159704571844,
+                  2.945328598798779
+                ]
+              },
+              "sample_vectors": [
+                [
+                  0.45425627402554786,
+                  2.664723761008708
+                ],
+                [
+                  -0.13005923427443375,
+                  0.7698187310368033
+                ],
+                [
+                  0.3797876198537126,
+                  2.224701834439788
+                ],
+                [
+                  0.48834586719251377,
+                  2.908890541010279
+                ],
+                [
+                  -0.3597835559355,
+                  0.470822316735582
+                ]
+              ]
+            }
+          },
+          "explicit_physical_domain": null,
+          "scope": "bounds describe observed data, not independent Cartesian support. The vectors preserve the sampled co-variation. Use only supplied or standard justified physical assumptions and show the small dimensionless parameter."
+        }
+      }
+    },
+    {
+      "review": {
+        "method": "PhyE2E",
+        "law_id": "FREE_ELECTRON_LORENTZ_NUMBER",
+        "seed": 11,
+        "window": "300_seconds",
+        "original_skeleton": "wrong",
+        "pair_id": "115898c9875eeeb1f7ad55648a6707d000b54b6fa114f166993853b6ce9f0202",
+        "approximation_status": "derivable_applicable",
+        "applicable_subdomain": "Every observed input satisfies 0.01679<t<0.2000, q<0.000280, s<0.000211, and t\u00b2/12<0.00334. The denominator is positive throughout, above its first positive pole in h near e=0.00419 in the supplied units. Electron degeneracy and effectively elastic transport cannot be verified from e, k_B, and L_0.",
+        "approximation_reason": "The quadratic cosine term dominates the constant mismatch in the denominator throughout the samples. Its reciprocal supplies the inverse-square charge dependence, while the numerator retains the quadratic k_B response.",
+        "derivation": "The denominator is (Bt\u00b2/2)[1\u2212q\u2212t\u00b2/12+O(t\u2074)], and the numerator is 0.0078063086617786046 k_B\u00b2(1\u22122s+s\u00b2). Thus h=C(k_B/e)\u00b2[1\u22122s+q+t\u00b2/12+O((|s|+q+t\u00b2)\u00b2)], with C=2(0.0078063086617786046)/(B\u03b1\u00b2). The reference is exactly g=(\u03c0\u00b2/3)(k_B/e)\u00b2, and |C/(\u03c0\u00b2/3)\u22121|<0.001.",
+        "expansion_parameter": "Write t=\u03b1e with \u03b1=0.06684721209726123, s=5.4820256488803689\u00d710\u207b\u2075/k_B, B=1.06222998481196, d=B\u22121.062229943087275, and q=2d/(Bt\u00b2). The dimensionless regime is 2d/B\u226at\u00b2\u226a1 and |s|\u226a1, with no co-variation required.",
+        "review_status": "two_agree"
+      },
+      "input": {
+        "pair_id": "115898c9875eeeb1f7ad55648a6707d000b54b6fa114f166993853b6ce9f0202",
+        "law_id": "FREE_ELECTRON_LORENTZ_NUMBER",
+        "target": "L_0",
+        "reference": "L_0 - pi**2*k_B**2/(3*e**2)",
+        "reference_kind": "reference equation or zero residual unless displayed with explicit equals sign",
+        "prediction": "L_0 - 0.0078063086617786046*(k_B - 5.4820256488803689e-5)**2/(1.062229943087275 - 1.06222998481196*cos(0.06684721209726123*e))",
+        "prediction_kind": "zero residual",
+        "domain": {
+          "variables": [
+            "e",
+            "k_B",
+            "L_0"
+          ],
+          "actual_observations": {
+            "fit": {
+              "n": 128,
+              "bounds": {
+                "e": [
+                  0.26486579186685344,
+                  2.9749765010214198
+                ],
+                "k_B": [
+                  0.2607130062603562,
+                  2.974131731007313
+                ],
+                "L_0": [
+                  0.029148505160056112,
+                  299.93127266266947
+                ]
+              },
+              "sample_vectors": [
+                [
+                  0.4028264796511879,
+                  2.205109075486529,
+                  98.58313434888822
+                ],
+                [
+                  2.8320415865117683,
+                  0.6089146392823606,
+                  0.15208699134265632
+                ],
+                [
+                  1.712763784131407,
+                  1.8018157734628415,
+                  3.640862828453526
+                ],
+                [
+                  0.6901322027231896,
+                  2.0973865282649644,
+                  30.38581248442027
+                ],
+                [
+                  1.19001198142688,
+                  1.8826424661469208,
+                  8.234012538732937
+                ]
+              ]
+            },
+            "rank": {
+              "n": 32,
+              "bounds": {
+                "e": [
+                  0.2532172857456672,
+                  2.9042064638844027
+                ],
+                "k_B": [
+                  0.41598971237952076,
+                  2.9933924809599812
+                ],
+                "L_0": [
+                  0.13846578531767498,
+                  428.42522237047535
+                ]
+              },
+              "sample_vectors": [
+                [
+                  2.445674786392889,
+                  2.8399692587841083,
+                  4.436171795496745
+                ],
+                [
+                  0.26910963529947163,
+                  1.242150674893288,
+                  70.09201651764502
+                ],
+                [
+                  0.37280205230579977,
+                  1.2474850077592023,
+                  36.83770550226516
+                ],
+                [
+                  2.2850036281642407,
+                  1.865315401562263,
+                  2.192346800629636
+                ],
+                [
+                  2.4665712301126623,
+                  1.895473066550069,
+                  1.9427924316121632
+                ]
+              ]
+            },
+            "evaluation": {
+              "n": 160,
+              "bounds": {
+                "e": [
+                  0.25124582380958244,
+                  2.991432879225051
+                ],
+                "k_B": [
+                  0.3243448578707027,
+                  2.9876140476717032
+                ],
+                "L_0": [
+                  0.07351650958278023,
+                  267.0994806657441
+                ]
+              },
+              "sample_vectors": [
+                [
+                  0.7848150878645195,
+                  0.5178610884771766,
+                  1.4324199566309046
+                ],
+                [
+                  0.662884326709714,
+                  0.7971131503978104,
+                  4.75710719014967
+                ],
+                [
+                  2.6331239319039583,
+                  1.2106038717022538,
+                  0.6954085197384067
+                ],
+                [
+                  1.5828731523913058,
+                  0.9446676750288538,
+                  1.1717753946566718
+                ],
+                [
+                  1.2766632786925327,
+                  1.581053588719902,
+                  5.045671099945826
+                ]
+              ]
+            }
+          },
+          "explicit_physical_domain": null,
+          "scope": "bounds describe observed data, not independent Cartesian support. The vectors preserve the sampled co-variation. Use only supplied or standard justified physical assumptions and show the small dimensionless parameter."
+        }
+      }
+    }
+  ],
+  "optics_relative_error_upper_bound": 0.002511650025355916
+}

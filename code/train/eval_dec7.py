@@ -30,6 +30,8 @@ DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dec', required=True)
+    ap.add_argument('--base', default='', help='base manifold checkpoint; overrides path stored in decoder')
+    ap.add_argument('--flow', default='', help='flow checkpoint used for the reported inference route')
     ap.add_argument('--index', required=True)            # prefix
     ap.add_argument('--real', required=True)
     ap.add_argument('--n', type=int, default=90)
@@ -44,16 +46,28 @@ def main():
     dump = []
 
     dk = torch.load(args.dec, map_location=DEVICE)
-    bck = torch.load(dk['base_ckpt'] if os.path.exists(dk['base_ckpt'])
-                     else 'sr_model/ckpt/manifold_full512.pt', map_location=DEVICE)
+    base_path = args.base or dk.get('base_ckpt', '')
+    if not os.path.exists(base_path):
+        raise FileNotFoundError(f'Base checkpoint not found: {base_path!r}; pass --base')
+    bck = torch.load(base_path, map_location=DEVICE)
     d = bck['d']
+    fck = torch.load(args.flow, map_location=DEVICE) if args.flow else None
+    flow_layers = (1 + max(int(key.split('.')[3]) for key in fck['model']
+                           if key.startswith('flow.v.blocks.') and key.split('.')[3].isdigit())
+                   if fck else bck.get('flow_layers', 6))
     base = Manifold(d=d, dim_len=bck.get('dim_len', 0), tok=bck.get('tok', False),
                     n_tokens=bck.get('n_tokens', 16), n_gin=bck.get('n_gin', 4),
                     dec_layers=bck.get('dec_layers', 6), dec_max_len=bck.get('dec_max_len', 64),
                     n_ftokens=bck.get('n_ftokens', 0), log_feats=bck.get('log_feats', False),
                     class_feats=bck.get('class_feats', False), dim_head=bck.get('dim_head', False),
-                    robust_norm=bck.get('robust_norm', False)).to(DEVICE)
+                    robust_norm=bck.get('robust_norm', False), flow_layers=flow_layers).to(DEVICE)
     load_state_compat(base, bck['model']); base.eval()
+    if fck:
+        flow_state = {key[len('flow.'):]: value for key, value in fck['model'].items()
+                      if key.startswith('flow.')}
+        if not flow_state:
+            raise ValueError(f'No flow.* weights found in {args.flow}')
+        base.flow.load_state_dict(flow_state)
     base.data_enc.pma_tok.load_state_dict(dk['pma_tok'])
     base.data_enc.out_tok.load_state_dict(dk['out_tok'])
 
@@ -111,8 +125,8 @@ def main():
         M = torch.from_numpy(pm).to(DEVICE)
         with torch.no_grad():
             zd = base.data_enc(P, V, M)
-            zf_flow = None if args.pure else base.flow.sample(zd, k=k_flow, n_steps=20)
             _, dtok = base.data_enc(P, V, M, return_tokens=True)
+            zf_flow = None if args.pure else base.flow.sample(dtok, k=k_flow, n_steps=20)
             feat = ftok(P, V, M, None)
             data_tokens = torch.cat([dtok, feat], 1)
             z_extra = None
