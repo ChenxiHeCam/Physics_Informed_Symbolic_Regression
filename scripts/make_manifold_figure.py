@@ -24,8 +24,8 @@ from train.train_manifold import Manifold, load_state_compat, build_ast_edges
 from data.ast_grammar import expr_to_nodes, parse_to_sympy, NT2ID, ID2NT
 
 # ---------------------------------------------------------------- model load
-print("[load] manifold_v13_ms80.pt ...", flush=True)
-ck = torch.load('_benchmark_results/ckpt/manifold_v13_ms80.pt', map_location='cpu')
+print("[load] manifold.pt ...", flush=True)
+ck = torch.load('_benchmark_results/ckpt/manifold.pt', map_location='cpu')
 d = ck['d']
 common = dict(d=d, dim_len=ck.get('dim_len', 0), tok=ck.get('tok', False),
               n_tokens=ck.get('n_tokens', 16), n_gin=ck.get('n_gin', 4),

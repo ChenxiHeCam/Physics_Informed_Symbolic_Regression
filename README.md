@@ -18,7 +18,7 @@ python scripts/reproduce_recovery.py
 
 The script groups [18,552 per-run outcomes](results/run-outcomes.csv) and checks every denominator and count in [the published comparison tables](results/benchmark-recovery.csv). Numerical recovery requires held-out R² above 0.99, with exact prediction credited for constant targets in the PISR analysis. Structural recovery includes direct structural matches and accepted mathematical approximations under the sampled conditions. Joint recovery requires both outcomes for the same candidate. Each method, problem and inference seed contributes at most one count per metric. For PISR the recorded outcomes include follow-up generation. Structural decisions in the CSV are the archived reviews.
 
-PISR v13 recovered both the numerical response and the structure in 1,883 of 3,990 benchmark runs. On the core physics subset, PISR achieved 1,117 joint recoveries in 2,391 runs, PSE achieved 1,273 and PySR achieved 1,525. The [external evaluation](results/external-conditions.csv) reports held-out scores for four methods under 21 conditions. The [worked formula examples](results/worked-formula-examples.json) accompany the supplementary comparisons.
+PISR recovered both the numerical response and the structure in 1,883 of 3,990 benchmark runs. On the core physics subset, PISR achieved 1,117 joint recoveries in 2,391 runs, PSE achieved 1,273 and PySR achieved 1,525. The [external evaluation](results/external-conditions.csv) reports held-out scores for four methods under 21 conditions. The [worked formula examples](results/worked-formula-examples.json) accompany the supplementary comparisons.
 
 ## Entry points
 
@@ -31,21 +31,21 @@ PISR v13 recovered both the numerical response and the structure in 1,883 of 3,9
 | Build the retrieval index | code/train/build_zf_index_cache.py |
 | Run inference | code/train/eval_dec7.py |
 
-Earlier experiments also remain in code/. The entry points above identify the released v13 stages.
+Earlier experiments also remain in code/. The entry points above identify the released stages.
 
 ## Inference assets
 
-The [Zenodo record](https://doi.org/10.5281/zenodo.21618861) contains the released checkpoints and index. Inference requires these five files under weights/:
+The [Zenodo record](https://doi.org/10.5281/zenodo.21618861) contains the released checkpoints and index. Use the local filenames below for inference. Match downloaded artifacts to the SHA-256 digests in [the asset manifest](code/model-assets.sha256) and rename them locally. Inference requires these five files under weights/:
 
 ```text
-weights/manifold_v13_ms80.pt
-weights/flow_v13.pt
-weights/dec7_v13.pt
-weights/zf_v13_index.npy
-weights/zf_v13_raw.npy
+weights/manifold.pt
+weights/flow.pt
+weights/dec7.pt
+weights/zf_index.npy
+weights/zf_raw.npy
 ```
 
-The public Zenodo file list checked on 11 December 2026 included the first four files. Its archived code/data bundle was previously checked and also lacked zf_v13_raw.npy. The complete asset set must be deposited before this public release supports standalone inference. zf_v13_meta.jsonl is additionally required when using a pointer-enabled decoder; the archived v13 decoder has pointer copying disabled.
+The public Zenodo file list checked on 11 December 2026 included the first four files. Its archived code/data bundle was previously checked and also lacked zf_raw.npy. The complete asset set must be deposited before this public release supports standalone inference. zf_meta.jsonl is additionally required when using a pointer-enabled decoder; the archived decoder has pointer copying disabled.
 
 ## One-task inference check
 
@@ -54,10 +54,10 @@ After obtaining all five assets, run from the repository root:
 ```bash
 python -m pip install torch numpy scipy sympy scikit-learn requests
 python code/train/eval_dec7.py \
-  --base weights/manifold_v13_ms80.pt \
-  --flow weights/flow_v13.pt \
-  --dec weights/dec7_v13.pt \
-  --index weights/zf_v13 \
+  --base weights/manifold.pt \
+  --flow weights/flow.pt \
+  --dec weights/dec7.pt \
+  --index weights/zf \
   --real benchmarks/feynman.jsonl \
   --n 1 --K 1 --D 1 --dump smoke_result.json
 ```
@@ -70,7 +70,7 @@ This small check exercises inference; it is not a benchmark result. K and D cont
 
 The generators read prepared formula records and semantic tags. The raw master/augmentation corpus, semantic-tag file and executed July cache are absent from the public code/data ZIP. The [data guide](code/data/README.md) identifies the required inputs and commands for constructing a new cache from supplied sources.
 
-The original v13 cache's accepted-expression list, pair-shard hashes, inherited sampling settings and sampled training-row IDs have not been recovered. Archived weights can be evaluated once the required inference assets are available; exact reconstruction of their training data is not currently supported. Upstream expression counts are not counts of confirmed training examples. A newly sampled dataset also does not establish that its equation was absent from training.
+The original cache's accepted-expression list, pair-shard hashes, inherited sampling settings and sampled training-row IDs have not been recovered. Archived weights can be evaluated once the required inference assets are available; exact reconstruction of their training data is not currently supported. Upstream expression counts are not counts of confirmed training examples. A newly sampled dataset also does not establish that its equation was absent from training.
 
 ## Repository contents
 

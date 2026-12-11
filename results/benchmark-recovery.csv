@@ -1,29 +1,29 @@
 collection,method,runs,numerical,structural,joint
-"1,330 benchmark problems",PISR v13,3990,2223,1960,1883
+"1,330 benchmark problems",PISR,3990,2223,1960,1883
 "1,330 benchmark problems",PhyE2E,3990,1608,1129,1108
 "1,330 benchmark problems",GenSR,3990,1649,156,152
-978 physical-source problems,PISR v13,2934,1530,1375,1315
+978 physical-source problems,PISR,2934,1530,1375,1315
 978 physical-source problems,PhyE2E,2934,1140,770,755
 978 physical-source problems,GenSR,2934,1228,45,45
-352 cross-domain problems,PISR v13,1056,693,585,568
+352 cross-domain problems,PISR,1056,693,585,568
 352 cross-domain problems,PhyE2E,1056,468,359,353
 352 cross-domain problems,GenSR,1056,421,111,107
-797 core physics problems,PISR v13,2391,1239,1166,1117
+797 core physics problems,PISR,2391,1239,1166,1117
 797 core physics problems,PhyE2E,2391,923,603,592
 797 core physics problems,GenSR,2391,996,13,13
 797 core physics problems,PSE,2391,1619,1292,1273
 797 core physics problems,PySR,2391,1811,1535,1525
-120 AI Feynman problems,PISR v13,360,272,211,201
+120 AI Feynman problems,PISR,360,272,211,201
 120 AI Feynman problems,PhyE2E,360,214,137,137
 120 AI Feynman problems,GenSR,360,193,0,0
 120 AI Feynman problems,PSE,360,275,186,186
 120 AI Feynman problems,PySR,360,289,217,211
-100 classic AI Feynman problems,PISR v13,300,247,201,192
+100 classic AI Feynman problems,PISR,300,247,201,192
 100 classic AI Feynman problems,PhyE2E,300,203,137,137
 100 classic AI Feynman problems,GenSR,300,178,0,0
 100 classic AI Feynman problems,PSE,300,250,186,186
 100 classic AI Feynman problems,PySR,300,256,207,201
-20 additional AI Feynman problems,PISR v13,60,25,10,9
+20 additional AI Feynman problems,PISR,60,25,10,9
 20 additional AI Feynman problems,PhyE2E,60,11,0,0
 20 additional AI Feynman problems,GenSR,60,15,0,0
 20 additional AI Feynman problems,PSE,60,25,0,0

@@ -46,8 +46,8 @@ The cache contains flat.f32, ptr.npy, npts.npy, nv.npy, seq.npy, slen.npy, const
 
 ## Sampling settings
 
-SR_VAR_RANGES can select a variable-range file. SR_RANGE_JITTER changes how ranges are perturbed. Record their actual values, or explicitly record that they are unset. The released shared helper sets NOISE_REL=0.02; accepted clouds can receive independent multiplicative target noise with a per-cloud scale drawn between zero and that cap. Historical generator settings and the exact accepted v13 rows cannot be inferred from these source defaults.
+SR_VAR_RANGES can select a variable-range file. SR_RANGE_JITTER changes how ranges are perturbed. Record their actual values, or explicitly record that they are unset. The released shared helper sets NOISE_REL=0.02; accepted clouds can receive independent multiplicative target noise with a per-cloud scale drawn between zero and that cap. Historical generator settings and the exact accepted rows cannot be inferred from these source defaults.
 
 ## Training entry points
 
-train_manifold.py, train_flow.py and train_dec7.py under code/train/ implement the base, flow and final-decoder stages. Their required cache is the generated training cache, not a benchmark task file. The known v13 launch record is incomplete as a reconstruction recipe because its original cache and source hashes are missing. No cache build or training is launched by reading this guide.
+train_manifold.py, train_flow.py and train_dec7.py under code/train/ implement the base, flow and final-decoder stages. Their required cache is the generated training cache, not a benchmark task file. The known launch record is incomplete as a reconstruction recipe because its original cache and source hashes are missing. No cache build or training is launched by reading this guide.
