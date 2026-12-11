@@ -6,7 +6,7 @@ PISR learns representations of numerical datasets and symbolic expressions. At i
 
 Chenxi He and Jingqiu Chen
 
-The benchmark comprises 978 problems from physical-formula sources and 352 cross-domain problems. The 797 core physics problems form a subset of the 978. AI Feynman (120 problems) is reported separately. Inference seeds are 11, 23 and 37.
+[Download the fixed benchmark inputs, scoring observations and reference equations](benchmarks/pisr-1330). The benchmark comprises 978 problems from physical-formula sources and 352 cross-domain problems. The 797 core physics problems form a subset of the 978. AI Feynman (120 problems) is reported separately. Inference seeds are 11, 23 and 37.
 
 ### Reproduce the reported recovery counts
 
